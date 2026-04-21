@@ -1,0 +1,109 @@
+<main class="app-shell flex min-h-screen items-center justify-center px-4 py-8 sm:px-6">
+  @if (currentQuestion(); as question) {
+    <section
+      class="animated-enter glass-panel w-full max-w-5xl rounded-4xl px-5 py-6 sm:px-8 sm:py-8 lg:px-10"
+    >
+      <div class="space-y-8">
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div class="space-y-3">
+            <p class="text-sm font-medium uppercase tracking-[0.28em] text-mint-300/90">
+              Question {{ currentIndex() + 1 }} of {{ totalQuestions() }}
+            </p>
+            <h1 class="max-w-3xl text-2xl font-semibold leading-tight text-white sm:text-3xl">
+              {{ question.questionText }}
+            </h1>
+            <div class="flex flex-wrap gap-3 text-sm text-white/60">
+              <span class="rounded-full border border-white/10 px-3 py-1">{{
+                question.category
+              }}</span>
+              <span class="rounded-full border border-white/10 px-3 py-1 capitalize">{{
+                question.difficulty
+              }}</span>
+              <span class="rounded-full border border-white/10 px-3 py-1 capitalize">{{
+                question.type
+              }}</span>
+            </div>
+          </div>
+
+          <div class="min-w-48 space-y-2">
+            <div class="flex items-center justify-between text-sm text-white/65">
+              <span>Progress</span>
+              <span>{{ progressValue().toFixed(0) }}%</span>
+            </div>
+            <div class="h-3 rounded-full bg-white/10">
+              <div
+                class="h-full rounded-full bg-linear-to-r from-mint-300 to-sun-300 transition-all duration-300"
+                [style.width.%]="progressValue()"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          @for (option of question.options; track option) {
+            <button
+              class="min-h-28 rounded-3xl border px-5 py-5 text-left text-base leading-7 transition duration-200"
+              [class.border-mint-300]="selectedAnswer() === option"
+              [class.bg-mint-300/18]="selectedAnswer() === option"
+              [class.shadow-lg]="selectedAnswer() === option"
+              [class.shadow-mint-400/10]="selectedAnswer() === option"
+              [class.border-white/10]="selectedAnswer() !== option"
+              [class.bg-white/6]="selectedAnswer() !== option"
+              [class.hover:border-white/25]="selectedAnswer() !== option"
+              [class.hover:bg-white/10]="selectedAnswer() !== option"
+              type="button"
+              (click)="chooseAnswer(option)"
+            >
+              <span class="flex items-start gap-3">
+                <span
+                  class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold"
+                  [class.border-mint-300]="selectedAnswer() === option"
+                  [class.text-mint-300]="selectedAnswer() === option"
+                  [class.border-white/25]="selectedAnswer() !== option"
+                  [class.text-white/70]="selectedAnswer() !== option"
+                >
+                  {{ $index + 1 }}
+                </span>
+                <span class="text-white">{{ option }}</span>
+              </span>
+            </button>
+          }
+        </div>
+
+        @if (errorMessage()) {
+          <div
+            class="rounded-2xl border border-rose-300/30 bg-rose-300/10 px-4 py-3 text-sm text-rose-100"
+          >
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <div class="flex flex-col gap-3 sm:flex-row sm:justify-between">
+          <button
+            class="rounded-2xl border border-white/10 bg-white/8 px-5 py-3 font-medium text-white transition hover:bg-white/12 disabled:cursor-not-allowed disabled:opacity-40"
+            type="button"
+            [disabled]="currentIndex() === 0"
+            (click)="goBack()"
+          >
+            Previous
+          </button>
+
+          <button
+            class="rounded-2xl bg-linear-to-r from-mint-300 to-sun-300 px-6 py-3 font-semibold text-slate-950 shadow-lg shadow-mint-400/20 transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70"
+            type="button"
+            [disabled]="isSubmitting()"
+            (click)="goNext()"
+          >
+            {{
+              isSubmitting()
+                ? 'Submitting...'
+                : isLastQuestion()
+                  ? 'Submit Answers'
+                  : 'Next Question'
+            }}
+          </button>
+        </div>
+      </div>
+    </section>
+  }
+</main>

@@ -1,3 +1,91 @@
-/* You can add global styles to this file, and also import other style files */
-
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
 @import 'tailwindcss';
+
+@theme {
+  --font-display: 'Outfit', sans-serif;
+  --color-mint-400: #5de1c3;
+  --color-mint-300: #8cf1d7;
+  --color-sun-300: #ffd166;
+  --color-rose-300: #ff8a8a;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-display);
+  background:
+    radial-gradient(circle at top left, rgb(93 225 195 / 0.22), transparent 28%),
+    radial-gradient(circle at top right, rgb(255 209 102 / 0.2), transparent 24%),
+    linear-gradient(160deg, #07121b 0%, #0d1d2d 55%, #12324f 100%);
+  color: #f4fbff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.app-shell::before,
+.app-shell::after {
+  content: '';
+  position: absolute;
+  inset: auto;
+  border-radius: 9999px;
+  filter: blur(72px);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.app-shell::before {
+  width: 18rem;
+  height: 18rem;
+  top: 8%;
+  right: -4rem;
+  background: rgb(93 225 195 / 0.3);
+}
+
+.app-shell::after {
+  width: 24rem;
+  height: 24rem;
+  bottom: -6rem;
+  left: -6rem;
+  background: rgb(255 209 102 / 0.18);
+}
+
+.glass-panel {
+  backdrop-filter: blur(22px);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.08));
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: 0 32px 80px rgb(2 12 18 / 0.35);
+}
+
+.animated-enter {
+  animation: fade-up 420ms ease-out both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
