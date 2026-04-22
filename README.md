@@ -19,6 +19,12 @@ run `npm install -g @angular/cli` to install the angular-cli globally. This make
 To start a local development server, run:
 
 ```bash
+npm start
+```
+
+or if you have the angular-cli globally installed
+
+```bash
 ng serve
 ```
 
