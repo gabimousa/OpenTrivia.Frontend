@@ -1,5 +1,4 @@
-import { CategoryOption } from '../models/category-option';
-import { TriviaCategoryOption } from '../models/trivia-category-option';
+import { CategoryOption, TriviaCategoryOption } from '../models';
 
 const idsAndLabels = Object.keys(CategoryOption);
 const numberOfOptions = idsAndLabels.length / 2;

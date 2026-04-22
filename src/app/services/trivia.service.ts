@@ -1,10 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { QuizConfig } from '../models/quiz-config';
-import { QuizResult } from '../models/quiz-result';
-import { QuizSession } from '../models/quiz-session';
-import { SubmitAnswersRequest } from '../models/submit-answers-request';
+import { QuizConfig, QuizResult, QuizSession, SubmitAnswersRequest } from '../models';
 import { CATEGORY_OPTIONS } from './category-options';
 
 @Injectable({ providedIn: 'root' })

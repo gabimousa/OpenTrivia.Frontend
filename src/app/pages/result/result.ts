@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, effect, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { TriviaService } from '../../services/trivia.service';
+import { TriviaService } from '../../services';
 
 @Component({
   selector: 'app-result',
